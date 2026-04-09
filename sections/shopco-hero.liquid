@@ -1,0 +1,805 @@
+{% comment %}
+  SHOP.CO Hero Section
+  Shopify 2.0 section matching the Figma design exactly.
+  Desktop: 1440px reference · Mobile: 390px reference
+  Fonts: Integral CF (headings) · Satoshi (body)
+{% endcomment %}
+
+{% # theme-check-disable RemoteAsset %}
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://api.fontshare.com/v2/css?f[]=integral-cf@700,400&f[]=satoshi@700,500,400&display=swap"
+  media="print"
+  onload="this.media='all'"
+>
+<noscript>
+  <link
+    rel="stylesheet"
+    href="https://api.fontshare.com/v2/css?f[]=integral-cf@700,400&f[]=satoshi@700,500,400&display=swap"
+  >
+</noscript>
+{% # theme-check-enable RemoteAsset %}
+
+{%- comment -%} ── Announcement Bar ─────────────────────────────────── {%- endcomment -%}
+{%- if section.settings.show_announcement -%}
+  <div class="shopco-announcement" id="shopco-announcement-{{ section.id }}">
+    <p class="shopco-announcement__text">
+      {{- section.settings.announcement_text -}}
+      {%- if section.settings.announcement_link_label != blank -%}
+        <a href="{{ section.settings.announcement_link }}" class="shopco-announcement__link">
+          {{- section.settings.announcement_link_label -}}
+        </a>
+      {%- endif -%}
+    </p>
+    <button
+      class="shopco-announcement__close"
+      type="button"
+      aria-label="Close announcement"
+      data-announcement-close="{{ section.id }}"
+    >
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
+        <path d="M1 1L13 13M13 1L1 13" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+{%- endif -%}
+
+{%- comment -%} ── Hero Section ──────────────────────────────────────── {%- endcomment -%}
+<section class="shopco-hero" id="shopco-hero-{{ section.id }}" aria-label="Hero">
+
+  {%- comment -%} Decorative sparkle stars {%- endcomment -%}
+  <img
+    src="{{ 'shopco-hero-star-large.svg' | asset_url }}"
+    alt=""
+    class="shopco-hero__star shopco-hero__star--large"
+    aria-hidden="true"
+    loading="eager"
+    width="56"
+    height="56"
+  >
+  <img
+    src="{{ 'shopco-hero-star-small.svg' | asset_url }}"
+    alt=""
+    class="shopco-hero__star shopco-hero__star--small"
+    aria-hidden="true"
+    loading="eager"
+    width="24"
+    height="24"
+  >
+
+  <div class="shopco-hero__inner page-width">
+
+    {%- comment -%} ── Left: Content ──────────────────────────────── {%- endcomment -%}
+    <div class="shopco-hero__content">
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="shopco-hero__heading">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <p class="shopco-hero__description">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a
+          href="{{ section.settings.button_link | default: '#' }}"
+          class="shopco-hero__button"
+          {% if section.settings.button_open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+        >
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+
+      {%- comment -%} ── Stats Row ──────────────────────────────────── {%- endcomment -%}
+      {%- assign stat_blocks = section.blocks | where: 'type', 'stat' -%}
+      {%- if stat_blocks.size > 0 -%}
+        <div class="shopco-hero__stats" role="list">
+          {%- for block in stat_blocks -%}
+            {%- unless forloop.first -%}
+              <div class="shopco-hero__stat-divider" aria-hidden="true"></div>
+            {%- endunless -%}
+            <div class="shopco-hero__stat" role="listitem" {{ block.shopify_attributes }}>
+              <span class="shopco-hero__stat-number">{{ block.settings.number | escape }}</span>
+              <span class="shopco-hero__stat-label">{{ block.settings.label | escape }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>{%- comment -%} /shopco-hero__content {%- endcomment -%}
+
+    {%- comment -%} ── Right: Hero Image ───────────────────────────── {%- endcomment -%}
+    <div class="shopco-hero__media">
+      {%- if section.settings.hero_image != blank -%}
+        {%- assign hero_alt = section.settings.hero_image.alt | escape -%}
+        {{
+          section.settings.hero_image
+          | image_url: width: 1400
+          | image_tag:
+            class: 'shopco-hero__image',
+            alt: hero_alt,
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '400, 600, 750, 900, 1100, 1400',
+            sizes: '(max-width: 749px) 100vw, 55vw'
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'shopco-hero-model.jpg' | asset_url }}"
+          alt="Shop clothing hero"
+          class="shopco-hero__image"
+          loading="eager"
+          fetchpriority="high"
+          width="2730"
+          height="4096"
+        >
+      {%- endif -%}
+    </div>{%- comment -%} /shopco-hero__media {%- endcomment -%}
+
+  </div>{%- comment -%} /shopco-hero__inner {%- endcomment -%}
+
+</section>{%- comment -%} /shopco-hero {%- endcomment -%}
+
+{%- comment -%} ── Brand Logos Bar ───────────────────────────────────── {%- endcomment -%}
+{%- assign brand_blocks = section.blocks | where: 'type', 'brand' -%}
+{%- if brand_blocks.size > 0 -%}
+  <div class="shopco-brands" id="shopco-brands-{{ section.id }}">
+    <div class="shopco-brands__inner page-width">
+      {%- for block in brand_blocks -%}
+        <div class="shopco-brands__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.brand_logo != blank -%}
+            {%- assign brand_alt = block.settings.brand_name | escape -%}
+            {{
+              block.settings.brand_logo
+              | image_url: width: 260
+              | image_tag:
+                class: 'shopco-brands__logo',
+                alt: brand_alt,
+                loading: 'lazy',
+                widths: '130, 200, 260'
+            }}
+          {%- elsif block.settings.brand_asset_id != blank -%}
+            {%- assign brand_asset_file = 'shopco-brand-' | append: block.settings.brand_asset_id | append: '.svg' -%}
+            <img
+              src="{{ brand_asset_file | asset_url }}"
+              alt="{{ block.settings.brand_name | escape }}"
+              class="shopco-brands__logo"
+              loading="lazy"
+              width="130"
+              height="38"
+            >
+          {%- else -%}
+            <span class="shopco-brands__name">{{ block.settings.brand_name | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{%- comment -%} ── Announcement close script ─────────────────────────── {%- endcomment -%}
+{%- if section.settings.show_announcement -%}
+  <script>
+    (function () {
+      var btn = document.querySelector('[data-announcement-close="{{ section.id }}"]');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var bar = document.getElementById('shopco-announcement-{{ section.id }}');
+          if (bar) bar.style.display = 'none';
+        });
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+/* ─────────────────────────────────────────────────────────────────
+   SHOP.CO Hero — All styles scoped with .shopco- prefix
+   ───────────────────────────────────────────────────────────────── */
+
+/* ── Announcement Bar ──────────────────────────────────────────── */
+.shopco-announcement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  min-height: 38px;
+  padding: 8px 56px;
+  position: relative;
+  width: 100%;
+}
+
+.shopco-announcement__text {
+  font-family: 'Satoshi', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.shopco-announcement__link {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+
+.shopco-announcement__link:hover {
+  opacity: 0.85;
+}
+
+.shopco-announcement__close {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+/* ── Hero Section ──────────────────────────────────────────────── */
+.shopco-hero {
+  background-color: #f2f0f1;
+  position: relative;
+  overflow: hidden;
+  min-height: 663px;
+}
+
+.shopco-hero__inner {
+  display: grid;
+  grid-template-columns: 577px 1fr;
+  min-height: 663px;
+  position: relative;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 100px;
+}
+
+/* ── Content (left column) ─────────────────────────────────────── */
+.shopco-hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 72px;
+  position: relative;
+  z-index: 2;
+}
+
+.shopco-hero__heading {
+  font-family: 'Integral CF', 'Arial Black', sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 64px;
+  color: #000000;
+  margin: 0 0 20px 0;
+  max-width: 577px;
+  word-break: break-word;
+}
+
+.shopco-hero__description {
+  font-family: 'Satoshi', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0 0 32px 0;
+  max-width: 545px;
+}
+
+.shopco-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Satoshi', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  padding: 16px 54px;
+  border-radius: 62px;
+  height: 52px;
+  width: 210px;
+  margin-bottom: 40px;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.shopco-hero__button:hover {
+  opacity: 0.82;
+  color: #ffffff;
+}
+
+/* ── Stats ─────────────────────────────────────────────────────── */
+.shopco-hero__stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.shopco-hero__stat {
+  display: flex;
+  flex-direction: column;
+  padding-block-end: 2px;
+}
+
+.shopco-hero__stat-number {
+  font-family: 'Satoshi', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.2;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.shopco-hero__stat-label {
+  font-family: 'Satoshi', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+.shopco-hero__stat-divider {
+  width: 1px;
+  align-self: stretch;
+  background-color: rgba(0, 0, 0, 0.15);
+  margin-inline: 32px;
+  min-height: 52px;
+  flex-shrink: 0;
+}
+
+/* ── Decorative Stars ──────────────────────────────────────────── */
+.shopco-hero__star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  display: block;
+}
+
+.shopco-hero__star--large {
+  width: 56px;
+  height: 56px;
+  right: 82px;
+  top: 80px;
+}
+
+.shopco-hero__star--small {
+  width: 24px;
+  height: 24px;
+  /* ~52% from left within 1440px context, ~297px from hero top */
+  left: calc(52% - 12px);
+  top: 295px;
+}
+
+/* ── Hero Image (right column) ─────────────────────────────────── */
+.shopco-hero__media {
+  position: relative;
+  overflow: visible;
+}
+
+.shopco-hero__image {
+  position: absolute;
+  /* Match Figma: top: -6.95%, left: 0 (right column starts at ~49.58% of 1440px) */
+  top: -7%;
+  left: -20px;
+  width: calc(100% + 100px); /* extend to page right edge */
+  height: 152%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* ── Brand Logos Bar ───────────────────────────────────────────── */
+.shopco-brands {
+  background-color: #000000;
+  overflow: hidden;
+  padding-block: 0;
+}
+
+.shopco-brands__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 100px;
+  min-height: 122px;
+  flex-wrap: nowrap;
+}
+
+.shopco-brands__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shopco-brands__logo {
+  height: 38px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  display: block;
+  /* Make logos white on black background */
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.shopco-brands__logo:hover {
+  opacity: 1;
+}
+
+.shopco-brands__name {
+  font-family: 'Satoshi', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* ── Mobile Styles (≤749px) ────────────────────────────────────── */
+@media screen and (max-width: 749px) {
+
+  /* Announcement */
+  .shopco-announcement {
+    min-height: 34px;
+    padding: 7px 44px 7px 16px;
+  }
+
+  .shopco-announcement__text {
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .shopco-announcement__close {
+    right: 12px;
+  }
+
+  /* Hero */
+  .shopco-hero {
+    min-height: auto;
+    overflow: hidden;
+  }
+
+  .shopco-hero__inner {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 0;
+    min-height: auto;
+  }
+
+  /* Content stacks first */
+  .shopco-hero__content {
+    order: 1;
+    padding: 28px 16px 24px;
+    justify-content: flex-start;
+  }
+
+  .shopco-hero__heading {
+    font-size: 36px;
+    line-height: 36px;
+    max-width: 315px;
+    margin-bottom: 14px;
+  }
+
+  .shopco-hero__description {
+    font-size: 14px;
+    line-height: 20px;
+    max-width: 358px;
+    margin-bottom: 20px;
+  }
+
+  .shopco-hero__button {
+    width: 100%;
+    max-width: 358px;
+    min-width: auto;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+  }
+
+  /* Stats — 2-col on mobile */
+  .shopco-hero__stats {
+    flex-wrap: wrap;
+    column-gap: 0;
+    row-gap: 16px;
+  }
+
+  .shopco-hero__stat-number {
+    font-size: 24px;
+  }
+
+  .shopco-hero__stat-label {
+    font-size: 12px;
+    line-height: 22px;
+  }
+
+  .shopco-hero__stat-divider {
+    margin-inline: 16px;
+    min-height: 40px;
+  }
+
+  /* Stars repositioned on mobile */
+  .shopco-hero__star--large {
+    width: 32px;
+    height: 32px;
+    right: 14px;
+    top: 68px;
+  }
+
+  .shopco-hero__star--small {
+    width: 18px;
+    height: 18px;
+    left: auto;
+    right: 38px;
+    top: 112px;
+  }
+
+  /* Image below content */
+  .shopco-hero__media {
+    order: 2;
+    height: 448px;
+    min-height: 448px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .shopco-hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    top: 0;
+    left: 0;
+  }
+
+  /* Brand bar */
+  .shopco-brands__inner {
+    padding-inline: 16px;
+    min-height: 146px;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .shopco-brands__logo {
+    height: 26px;
+    max-width: 110px;
+  }
+
+  .shopco-brands__name {
+    font-size: 16px;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SHOP.CO Hero",
+  "tag": "div",
+  "class": "shopco-hero-section",
+  "max_blocks": 15,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Announcement Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Sign up and get 20% off to your first order. "
+    },
+    {
+      "type": "text",
+      "id": "announcement_link_label",
+      "label": "Link label",
+      "default": "Sign Up Now"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Hero Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FIND CLOTHES THAT MATCHES YOUR STYLE"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_open_new_tab",
+      "label": "Open button link in new tab",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Hero Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image",
+      "info": "Recommended: portrait orientation, min 900×1200px. Falls back to the default model image."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_mobile",
+      "label": "Hero image (mobile override)",
+      "info": "Optional. If left blank, the desktop image is used on mobile."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number / value",
+          "default": "200+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "International Brands"
+        }
+      ]
+    },
+    {
+      "type": "brand",
+      "name": "Brand logo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "brand_name",
+          "label": "Brand name",
+          "info": "Used as alt text and fallback display name.",
+          "default": "Brand Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "brand_logo",
+          "label": "Upload brand logo",
+          "info": "Upload a PNG or SVG. Leave blank to use a built-in logo (see Default brand below)."
+        },
+        {
+          "type": "select",
+          "id": "brand_asset_id",
+          "label": "Default brand (built-in logo)",
+          "info": "Used when no logo is uploaded above.",
+          "options": [
+            { "value": "", "label": "— None —" },
+            { "value": "versace", "label": "Versace" },
+            { "value": "zara", "label": "Zara" },
+            { "value": "gucci", "label": "Gucci" },
+            { "value": "prada", "label": "Prada" },
+            { "value": "calvin-klein", "label": "Calvin Klein" }
+          ],
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SHOP.CO Hero",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "number": "200+",
+            "label": "International Brands"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "2,000+",
+            "label": "High-Quality Products"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "30,000+",
+            "label": "Happy Customers"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "brand_name": "VERSACE",
+            "brand_asset_id": "versace"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "brand_name": "ZARA",
+            "brand_asset_id": "zara"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "brand_name": "GUCCI",
+            "brand_asset_id": "gucci"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "brand_name": "PRADA",
+            "brand_asset_id": "prada"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "brand_name": "Calvin Klein",
+            "brand_asset_id": "calvin-klein"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
