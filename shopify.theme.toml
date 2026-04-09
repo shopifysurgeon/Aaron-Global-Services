@@ -1,0 +1,11 @@
+[environments.default]
+store = "aaron-global-services.myshopify.com"
+theme="141866041457"
+store-password="aaron"
+ignore = [
+    "templates/*.json",
+    "sections/*.json",
+    "config/*.json",
+    ".mcp.json"
+]
+open=true
